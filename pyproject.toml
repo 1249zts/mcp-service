@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-service-bundle"
+version = "0.1.0"
+description = "Source-integrated MCP database service module for PostgreSQL/ClickHouse/MySQL"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+  { name = "AI MCP Service Contributors" }
+]
+dependencies = [
+  "fastmcp>=2.0.0,<3.0.0",
+  "mcp>=1.25.0",
+  "psycopg[binary]>=3.3.2",
+  "psycopg-pool>=3.3.0",
+  "clickhouse-connect>=0.8.16",
+  "cachetools>=5.5.0",
+  "truststore>=0.10",
+  "attrs>=25.4.0",
+  "pglast==7.11",
+  "humanize>=4.15.0",
+  "instructor>=1.14.4",
+  "mysql-connector-python>=9.1.0",
+  "python-dotenv>=1.0.1"
+]
+
+[project.optional-dependencies]
+full = [
+  "starlette>=0.35.0",
+  "uvicorn>=0.27.0",
+]
+chdb = [
+  "chdb>=3.3.0",
+]
+
+[project.scripts]
+mcp-service = "mcp_service.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = [
+  "mcp_service",
+  "mcp_service.bootstrap",
+  "mcp_clickhouse",
+  "mcp_clickhouse.*",
+  "mysql_mcp_server",
+  "mysql_mcp_server.*",
+  "postgres_mcp",
+  "postgres_mcp.*",
+]

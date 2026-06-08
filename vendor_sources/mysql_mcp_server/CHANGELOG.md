@@ -1,0 +1,66 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.3.1] - 2026-05-31
+
+### Fixed
+- **Strict LLM Compatibility:** Refactored resource names to be 'identifier-safe' (e.g., `table_users` instead of `Table: users`) to ensure compatibility with Google Gemini models and GitHub Copilot (Issue #39).
+- **MySQL 5.7 Stability:** Added built-in support for `MYSQL_AUTH_PLUGIN`, `MYSQL_USE_PURE`, and `MYSQL_RAISE_ON_WARNINGS` to stabilize connections to older MySQL servers (Issue #31).
+
+### Added
+- **Standalone Execution:** Added `__main__.py` to allow running the package directly via `python -m mysql_mcp_server` (Issue #12).
+
+## [0.3.0] - 2026-05-31
+
+### Fixed
+- **Asynchronous Reliability:** Refactored all blocking database and SSH operations to use background threads via `anyio.to_thread.run_sync`. This prevents the server from hanging in environments like Windows 11 (Issue #54).
+- **Graceful Error Reporting:** Implemented global exception handling in tool calls to return clear, actionable error messages to AI agents and users instead of silent failures (Issue #50).
+- **Metadata Formatting:** Improved result set handling for `DESCRIBE`, `SHOW COLUMNS`, and other inspection queries, including explicit `NULL` value rendering (PR #38).
+- **SQL Injection Risk:** Added strict regex validation for all database and table identifiers (PR #86).
+
+### Added
+- **Multi-Database Mode:** `MYSQL_DATABASE` is now optional. When omitted, the server lists all available databases and supports `USE <database>` or fully qualified table names (PR #86, Issue #68, #81).
+- **SSH Tunneling:** Built-in support for secure remote database connections via an SSH jump host using `MYSQL_SSH_ENABLE` (PR #64, contributed by @GeorgeLeex).
+- **New Inspection Tools:**
+    - `get_schema_info`: Detailed column metadata, types, and comments.
+    - `get_table_sample`: Quick data previews to understand table content (PR #64, contributed by @GeorgeLeex).
+- **SSE/HTTP Transport:** Support for running as an HTTP server by setting `MCP_TRANSPORT=sse` (PR #86).
+- **SSL/TLS Support:** Added `MYSQL_SSL_MODE` for encrypted connections.
+- **Environment Management:** Added `.env` support and `.env.example` file (PR #69).
+
+### Security
+- Added `ToolAnnotations` to `execute_sql` to flag potentially destructive operations to AI agents (PR #78).
+- Dockerfile now runs as a non-root `appuser` and follows best practices for secret management.
+- Masked sensitive information (passwords, SSH keys) in server logs.
+
+### Changed
+- Refactored server initialization into distinct STDIO and SSE transport handlers.
+- Updated minimum `mcp` dependency to `1.2.0` for improved stability and security.
+
+## [0.2.2] - 2025-04-18
+
+### Fixed
+- Fixed handling of SQL commands that return result sets, including `SHOW INDEX`, `SHOW CREATE TABLE`, and `DESCRIBE`
+- Added improved error handling for result fetching operations
+- Added additional debug output to aid in troubleshooting
+
+## [0.2.1] - 2025-02-15
+
+### Added
+- Support for MYSQL_PORT configuration through environment variables
+- Documentation for PORT configuration in README
+
+### Changed
+- Updated tests to use handler functions directly
+- Refactored database configuration to runtime
+
+## [0.2.0] - 2025-01-20
+
+### Added
+- Initial release with MCP server implementation
+- Support for SQL queries through MCP interface
+- Ability to list tables and read data

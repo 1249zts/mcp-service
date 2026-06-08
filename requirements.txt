@@ -1,0 +1,16 @@
+fastmcp>=2.0.0,<3.0.0
+mcp>=1.25.0
+psycopg[binary]>=3.3.2
+psycopg2-binary>=2.9.10
+clickhouse-connect>=0.8.16
+mysql-connector-python>=9.2.0
+python-dotenv>=1.0.1
+cachetools>=5.5.0
+truststore>=0.10
+attrs>=25.4.0
+pglast==7.11
+humanize>=4.15.0
+psycopg-pool>=3.3.0
+instructor>=1.14.4
+starlette>=0.35.0
+uvicorn>=0.27.0

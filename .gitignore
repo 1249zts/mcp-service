@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# OS / IDE
+.DS_Store
+.idea/
+
+# Runtime
+*.log
+*.sqlite3
+
+# Temporary
+*.tmp
+tmp/
+temp/
+
+# Local environment
+.env
+
+
